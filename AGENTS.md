@@ -26,6 +26,10 @@ make format
 
 Runs swiftformat and markdownlint. Always run before committing.
 
+### Lint (swiftlint)
+
+The pre-commit git hook lints staged `*.swift` with `swiftlint lint --strict --force-exclude` — violations fail the commit. Fix them (`swiftlint --fix <files>` or manually) and commit again; do not bypass the hook. Formatting rules are disabled in `.swiftlint.yml` on purpose (swiftformat owns formatting).
+
 ## Code Style
 
 ### Imports
