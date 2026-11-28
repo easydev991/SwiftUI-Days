@@ -9,7 +9,7 @@ struct BackupItemDecodingTests {
 
     @Test("iOS backup with explicit format field")
     func iosBackupWithFormatField() throws {
-        let json = try #require("""
+        let json = Data("""
         {
             "format": "ios",
             "items": [
@@ -21,7 +21,7 @@ struct BackupItemDecodingTests {
                 }
             ]
         }
-        """.data(using: .utf8))
+        """.utf8)
 
         let wrapper = try JSONDecoder().decode(BackupFileDocument.BackupWrapper.self, from: json)
         let rawItem = try #require(wrapper.items.first)
@@ -39,7 +39,7 @@ struct BackupItemDecodingTests {
 
     @Test("iOS backup without format field (defaults to iOS)")
     func iosBackupWithoutFormatField() throws {
-        let json = try #require("""
+        let json = Data("""
         {
             "items": [
                 {
@@ -50,7 +50,7 @@ struct BackupItemDecodingTests {
                 }
             ]
         }
-        """.data(using: .utf8))
+        """.utf8)
 
         let wrapper = try JSONDecoder().decode(BackupFileDocument.BackupWrapper.self, from: json)
         let rawItem = try #require(wrapper.items.first)
@@ -68,7 +68,7 @@ struct BackupItemDecodingTests {
 
     @Test("iOS timestamp after 2001 (positive seconds)")
     func iosTimestampAfter2001() throws {
-        let json = try #require("""
+        let json = Data("""
         {
             "format": "ios",
             "items": [
@@ -80,7 +80,7 @@ struct BackupItemDecodingTests {
                 }
             ]
         }
-        """.data(using: .utf8))
+        """.utf8)
 
         let wrapper = try JSONDecoder().decode(BackupFileDocument.BackupWrapper.self, from: json)
         let rawItem = try #require(wrapper.items.first)
@@ -95,7 +95,7 @@ struct BackupItemDecodingTests {
 
     @Test("iOS timestamp before 2001 (negative seconds, e.g. 1945)")
     func iosTimestampBefore2001() throws {
-        let json = try #require("""
+        let json = Data("""
         {
             "format": "ios",
             "items": [
@@ -107,7 +107,7 @@ struct BackupItemDecodingTests {
                 }
             ]
         }
-        """.data(using: .utf8))
+        """.utf8)
 
         let wrapper = try JSONDecoder().decode(BackupFileDocument.BackupWrapper.self, from: json)
         let rawItem = try #require(wrapper.items.first)
@@ -124,7 +124,7 @@ struct BackupItemDecodingTests {
 
     @Test("Android backup with format field - raw wrapper decoding")
     func androidBackupWithFormatField_raw() throws {
-        let json = try #require("""
+        let json = Data("""
         {
             "format": "android",
             "items": [
@@ -137,7 +137,7 @@ struct BackupItemDecodingTests {
                 }
             ]
         }
-        """.data(using: .utf8))
+        """.utf8)
 
         let wrapper = try JSONDecoder().decode(BackupFileDocument.BackupWrapper.self, from: json)
         let rawItem = try #require(wrapper.items.first)
@@ -156,7 +156,7 @@ struct BackupItemDecodingTests {
 
     @Test("Android positive milliseconds (dates after 1970)")
     func androidPositiveMilliseconds() throws {
-        let json = try #require("""
+        let json = Data("""
         {
             "format": "android",
             "items": [
@@ -168,7 +168,7 @@ struct BackupItemDecodingTests {
                 }
             ]
         }
-        """.data(using: .utf8))
+        """.utf8)
 
         let wrapper = try JSONDecoder().decode(BackupFileDocument.BackupWrapper.self, from: json)
         let rawItem = try #require(wrapper.items.first)
@@ -183,7 +183,7 @@ struct BackupItemDecodingTests {
 
     @Test("Android negative milliseconds (dates before 1970, e.g. 9 May 1945)")
     func androidNegativeMilliseconds() throws {
-        let json = try #require("""
+        let json = Data("""
         {
             "format": "android",
             "items": [
@@ -195,7 +195,7 @@ struct BackupItemDecodingTests {
                 }
             ]
         }
-        """.data(using: .utf8))
+        """.utf8)
 
         let wrapper = try JSONDecoder().decode(BackupFileDocument.BackupWrapper.self, from: json)
         let rawItem = try #require(wrapper.items.first)
@@ -212,7 +212,7 @@ struct BackupItemDecodingTests {
 
     @Test("Legacy backup without format field in object")
     func legacyBackupWithoutFormat() throws {
-        let json = try #require("""
+        let json = Data("""
         {
             "items": [
                 {
@@ -223,7 +223,7 @@ struct BackupItemDecodingTests {
                 }
             ]
         }
-        """.data(using: .utf8))
+        """.utf8)
 
         let wrapper = try JSONDecoder().decode(BackupFileDocument.BackupWrapper.self, from: json)
         let rawItem = try #require(wrapper.items.first)
@@ -238,7 +238,7 @@ struct BackupItemDecodingTests {
 
     @Test("Legacy backup as JSON array (no wrapper object)")
     func legacyBackupAsJsonArray() throws {
-        let json = try #require("""
+        let json = Data("""
         [
             {
                 "title": "Legacy Array Event",
@@ -247,7 +247,7 @@ struct BackupItemDecodingTests {
                 "displayOption": "day"
             }
         ]
-        """.data(using: .utf8))
+        """.utf8)
 
         let items = try JSONDecoder().decode([BackupFileDocument.BackupItem].self, from: json)
         let item = try #require(items.first)
@@ -259,7 +259,7 @@ struct BackupItemDecodingTests {
 
     @Test("Mixed timestamps in iOS format")
     func mixedTimestampsInIosFormat() throws {
-        let json = try #require("""
+        let json = Data("""
         {
             "format": "ios",
             "items": [
@@ -277,7 +277,7 @@ struct BackupItemDecodingTests {
                 }
             ]
         }
-        """.data(using: .utf8))
+        """.utf8)
 
         let wrapper = try JSONDecoder().decode(BackupFileDocument.BackupWrapper.self, from: json)
 
@@ -296,12 +296,12 @@ struct BackupItemDecodingTests {
 
     @Test("Invalid format value throws error")
     func invalidFormatValue_throwsError() throws {
-        let json = try #require("""
+        let json = Data("""
         {
             "format": "unknown",
             "items": []
         }
-        """.data(using: .utf8))
+        """.utf8)
 
         #expect(throws: (any Error).self) {
             _ = try JSONDecoder().decode(BackupFileDocument.BackupWrapper.self, from: json)
@@ -347,7 +347,7 @@ struct BackupItemDecodingTests {
 
     @Test("Android format with hex color and milliseconds")
     func decodeAndroidFormatWithHexColorAndMilliseconds() throws {
-        let json = try #require("""
+        let json = Data("""
         {
             "format": "android",
             "items": [
@@ -360,7 +360,7 @@ struct BackupItemDecodingTests {
                 }
             ]
         }
-        """.data(using: .utf8))
+        """.utf8)
 
         let wrapper = try JSONDecoder().decode(BackupFileDocument.BackupWrapper.self, from: json)
         let rawItem = try #require(wrapper.items.first)
@@ -376,7 +376,7 @@ struct BackupItemDecodingTests {
 
     @Test("Android format with invalid hex returns nil color")
     func decodeAndroidFormatWithInvalidHexReturnsNilColor() throws {
-        let json = try #require("""
+        let json = Data("""
         {
             "format": "android",
             "items": [
@@ -389,7 +389,7 @@ struct BackupItemDecodingTests {
                 }
             ]
         }
-        """.data(using: .utf8))
+        """.utf8)
 
         let wrapper = try JSONDecoder().decode(BackupFileDocument.BackupWrapper.self, from: json)
         let item = try #require(wrapper.items.first)
@@ -409,7 +409,7 @@ struct BackupItemDecodingTests {
         )
         let base64String = colorData.base64EncodedString()
 
-        let json = try #require("""
+        let json = Data("""
         {
             "format": "ios",
             "items": [
@@ -422,7 +422,7 @@ struct BackupItemDecodingTests {
                 }
             ]
         }
-        """.data(using: .utf8))
+        """.utf8)
 
         let wrapper = try JSONDecoder().decode(BackupFileDocument.BackupWrapper.self, from: json)
         let rawItem = try #require(wrapper.items.first)
@@ -440,7 +440,7 @@ struct BackupItemDecodingTests {
 
     @Test("Decode with nil colorTag")
     func decodeWithNilColorTag() throws {
-        let json = try #require("""
+        let json = Data("""
         {
             "format": "ios",
             "items": [
@@ -451,7 +451,7 @@ struct BackupItemDecodingTests {
                 }
             ]
         }
-        """.data(using: .utf8))
+        """.utf8)
 
         let wrapper = try JSONDecoder().decode(BackupFileDocument.BackupWrapper.self, from: json)
         let item = try #require(wrapper.items.first)
@@ -464,7 +464,7 @@ struct BackupItemDecodingTests {
 
     @Test("Android format with null details falls back to empty string")
     func androidDetailsNull_fallbackToEmptyString() throws {
-        let json = try #require("""
+        let json = Data("""
         {
             "format": "android",
             "items": [
@@ -476,7 +476,7 @@ struct BackupItemDecodingTests {
                 }
             ]
         }
-        """.data(using: .utf8))
+        """.utf8)
 
         let wrapper = try JSONDecoder().decode(BackupFileDocument.BackupWrapper.self, from: json)
         let rawItem = try #require(wrapper.items.first)
