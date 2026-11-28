@@ -111,6 +111,15 @@ setup:
 	else \
 		printf "$(GREEN)swiftformat уже установлен$(RESET)\n"; \
 	fi
+
+	@printf "$(YELLOW)Проверка наличия swiftlint...$(RESET)\n"
+	@if ! command -v swiftlint >/dev/null 2>&1; then \
+		printf "$(YELLOW)swiftlint не установлен. Устанавливаю...$(RESET)\n"; \
+		brew install swiftlint; \
+		printf "$(GREEN)swiftlint успешно установлен$(RESET)\n"; \
+	else \
+		printf "$(GREEN)swiftlint уже установлен$(RESET)\n"; \
+	fi
 	
 	@printf "$(YELLOW)Проверка наличия файла .swift-version...$(RESET)\n"
 	@if [ ! -f .swift-version ]; then \
@@ -294,12 +303,10 @@ setup_markdownlint:
 		printf "$(GREEN)markdownlint-cli уже установлен$(RESET)\\n"; \
 	fi
 
-## update: Обновить fastlane, swiftformat и версии Xcode/Swift/iOS в README
+## update: Обновить fastlane и его зависимости
 update:
-	@printf "$(YELLOW)Обновление fastlane, swiftformat и README...$(RESET)\n"
+	@printf "$(YELLOW)Обновление fastlane и его зависимостей...$(RESET)\n"
 	@$(MAKE) update_fastlane
-	@$(MAKE) update_swiftformat
-	@$(MAKE) update_readme_versions
 	@printf "$(GREEN)Обновление завершено!$(RESET)\n"
 
 ## update_readme_versions: Обновить бейджи версий Xcode/Swift/iOS в README.md
