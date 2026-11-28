@@ -1,12 +1,15 @@
+import tempfile
 import unittest
+from pathlib import Path
 
 from scripts.update_readme_versions import (
     BEGIN_MARKER,
     END_MARKER,
     build_badges,
-    parse_ios_deployment_target,
+    get_ios_version,
     parse_ios_deployment_target_from_pbxproj,
     parse_xcode_version,
+    read_swift_version,
     replace_versions_block,
 )
 
@@ -16,10 +19,6 @@ class UpdateReadmeVersionsTests(unittest.TestCase):
         output = "Xcode 26.4\nBuild version 17E192\n"
         self.assertEqual(parse_xcode_version(output), "26.4")
 
-    def test_parse_ios_deployment_target(self) -> None:
-        build_settings = "IPHONEOS_DEPLOYMENT_TARGET = 17.0\nSWIFT_VERSION = 6.3\n"
-        self.assertEqual(parse_ios_deployment_target(build_settings), "17.0")
-
     def test_parse_ios_deployment_target_from_pbxproj_uses_highest(self) -> None:
         project = """
         IPHONEOS_DEPLOYMENT_TARGET = 15.0;
@@ -27,6 +26,28 @@ class UpdateReadmeVersionsTests(unittest.TestCase):
         IPHONEOS_DEPLOYMENT_TARGET = 16.4;
         """
         self.assertEqual(parse_ios_deployment_target_from_pbxproj(project), "17.0")
+
+    def test_get_ios_version_reads_pbxproj(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            project_dir = root / "App"
+            project_dir.mkdir()
+            (project_dir / "project.pbxproj").write_text("IPHONEOS_DEPLOYMENT_TARGET = 16.0;")
+
+            result = get_ios_version(root, project="App")
+
+            self.assertEqual(result, "16.0")
+
+    def test_get_ios_version_raises_when_pbxproj_missing(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(FileNotFoundError):
+                get_ios_version(Path(tmp), project="Missing")
+
+    def test_read_swift_version(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            swift_version = Path(tmp) / ".swift-version"
+            swift_version.write_text("6.3.0\n")
+            self.assertEqual(read_swift_version(swift_version), "6.3.0")
 
     def test_replace_versions_block(self) -> None:
         content = f"# Title\n\n{BEGIN_MARKER}\nold\n{END_MARKER}\nbody\n"

@@ -1,4 +1,4 @@
-.PHONY: help setup setup_hook setup_snapshot setup_fastlane setup_ssh setup_markdownlint update update_fastlane update_swiftformat update_readme_versions test_readme_versions format screenshots build test fastlane testflight upload_screenshots
+.PHONY: help setup setup_hook setup_snapshot setup_fastlane setup_ssh setup_markdownlint update update_fastlane update_swiftformat update_readme_versions test_readme_versions test_scripts format screenshots build test fastlane testflight upload_screenshots
 
 # Цвета и шрифт
 YELLOW=\033[1;33m
@@ -135,6 +135,13 @@ setup_hook:
 		printf "$(GREEN)Скрипт pre-commit-readme-versions синхронизирован$(RESET)\n"; \
 	else \
 		printf "$(RED)Не удалось синхронизировать pre-commit-readme-versions$(RESET)\n"; \
+		exit 1; \
+	fi
+	@printf "$(YELLOW)Синхронизация скрипта pre-push...$(RESET)\n"; \
+	if cp .githooks/pre-push .git/hooks/pre-push && chmod +x .git/hooks/pre-push; then \
+		printf "$(GREEN)Скрипт pre-push синхронизирован$(RESET)\n"; \
+	else \
+		printf "$(RED)Не удалось синхронизировать pre-push$(RESET)\n"; \
 		exit 1; \
 	fi
 	@printf "$(YELLOW)Синхронизация pre-commit git-хука...$(RESET)\n"; \
@@ -304,6 +311,10 @@ update_readme_versions:
 ## test_readme_versions: Запустить unit-тесты утилиты обновления README
 test_readme_versions:
 	@python3 -m unittest scripts.tests.test_update_readme_versions
+
+## test_scripts: Запустить все тесты python-скриптов (быстро, <1 c)
+test_scripts:
+	@$(MAKE) test_readme_versions
 
 ## update_fastlane: Обновить только fastlane и его зависимости
 update_fastlane:
