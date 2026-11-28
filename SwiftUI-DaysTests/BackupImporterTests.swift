@@ -8,7 +8,7 @@ struct BackupImporterTests {
 
     @Test("iOS backup with explicit format field")
     func iosBackupWithFormatField() throws {
-        let json = try #require("""
+        let json = Data("""
         {
             "format": "ios",
             "items": [
@@ -20,7 +20,7 @@ struct BackupImporterTests {
                 }
             ]
         }
-        """.data(using: .utf8))
+        """.utf8)
 
         let importer = try BackupImporter(data: json)
 
@@ -39,7 +39,7 @@ struct BackupImporterTests {
 
     @Test("iOS backup without format field defaults to iOS")
     func iosBackupWithoutFormatField() throws {
-        let json = try #require("""
+        let json = Data("""
         {
             "items": [
                 {
@@ -50,7 +50,7 @@ struct BackupImporterTests {
                 }
             ]
         }
-        """.data(using: .utf8))
+        """.utf8)
 
         let importer = try BackupImporter(data: json)
 
@@ -64,7 +64,7 @@ struct BackupImporterTests {
 
     @Test("iOS timestamp before 2001 (negative seconds)")
     func iosTimestampBefore2001() throws {
-        let json = try #require("""
+        let json = Data("""
         {
             "format": "ios",
             "items": [
@@ -76,7 +76,7 @@ struct BackupImporterTests {
                 }
             ]
         }
-        """.data(using: .utf8))
+        """.utf8)
 
         let importer = try BackupImporter(data: json)
         let item = try #require(importer.items.first)
@@ -92,7 +92,7 @@ struct BackupImporterTests {
 
     @Test("Android backup with format field")
     func androidBackupWithFormatField() throws {
-        let json = try #require("""
+        let json = Data("""
         {
             "format": "android",
             "items": [
@@ -105,7 +105,7 @@ struct BackupImporterTests {
                 }
             ]
         }
-        """.data(using: .utf8))
+        """.utf8)
 
         let importer = try BackupImporter(data: json)
 
@@ -125,7 +125,7 @@ struct BackupImporterTests {
 
     @Test("Android negative milliseconds (dates before 1970)")
     func androidNegativeMilliseconds() throws {
-        let json = try #require("""
+        let json = Data("""
         {
             "format": "android",
             "items": [
@@ -137,7 +137,7 @@ struct BackupImporterTests {
                 }
             ]
         }
-        """.data(using: .utf8))
+        """.utf8)
 
         let importer = try BackupImporter(data: json)
         let item = try #require(importer.items.first)
@@ -153,7 +153,7 @@ struct BackupImporterTests {
 
     @Test("Legacy backup as JSON array (no wrapper)")
     func legacyBackupAsJsonArray() throws {
-        let json = try #require("""
+        let json = Data("""
         [
             {
                 "title": "Legacy Array Event",
@@ -162,7 +162,7 @@ struct BackupImporterTests {
                 "displayOption": "day"
             }
         ]
-        """.data(using: .utf8))
+        """.utf8)
 
         let importer = try BackupImporter(data: json)
 
@@ -181,12 +181,12 @@ struct BackupImporterTests {
 
     @Test("Invalid format value throws error")
     func invalidFormatValue_throwsError() throws {
-        let json = try #require("""
+        let json = Data("""
         {
             "format": "unknown",
             "items": []
         }
-        """.data(using: .utf8))
+        """.utf8)
 
         #expect(throws: (any Error).self) {
             _ = try BackupImporter(data: json)
@@ -195,7 +195,7 @@ struct BackupImporterTests {
 
     @Test("Invalid JSON throws error")
     func invalidJson_throwsError() throws {
-        let json = try #require("not a valid json".data(using: .utf8))
+        let json = Data("not a valid json".utf8)
 
         #expect(throws: (any Error).self) {
             _ = try BackupImporter(data: json)
@@ -206,7 +206,7 @@ struct BackupImporterTests {
 
     @Test("Android format with null details falls back to empty string")
     func androidDetailsNull_fallbackToEmptyString() throws {
-        let json = try #require("""
+        let json = Data("""
         {
             "format": "android",
             "items": [
@@ -218,7 +218,7 @@ struct BackupImporterTests {
                 }
             ]
         }
-        """.data(using: .utf8))
+        """.utf8)
 
         let importer = try BackupImporter(data: json)
         let item = try #require(importer.items.first)
@@ -230,7 +230,7 @@ struct BackupImporterTests {
 
     @Test("Import real Android backup file")
     func importRealAndroidBackupFile() throws {
-        let json = try #require("""
+        let json = Data("""
         {
             "format": "android",
             "items": [
@@ -292,7 +292,7 @@ struct BackupImporterTests {
                 }
             ]
         }
-        """.data(using: .utf8))
+        """.utf8)
 
         let importer = try BackupImporter(data: json)
 

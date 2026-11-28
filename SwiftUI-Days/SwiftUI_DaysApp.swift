@@ -2,7 +2,7 @@ import SwiftData
 import SwiftUI
 
 @main
-struct SwiftUI_DaysApp: App {
+struct SwiftUIDaysApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) var delegate
     @State private var appSettings = AppSettings()
     @State private var reviewService = ReviewService()

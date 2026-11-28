@@ -1,7 +1,7 @@
 import XCTest
 
 @MainActor
-final class SwiftUI_DaysUITests: XCTestCase {
+final class SwiftUIDaysUITests: XCTestCase {
     private var app: XCUIApplication!
 
     override func setUp() async throws {
