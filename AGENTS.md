@@ -8,15 +8,24 @@ SwiftUI-Days is a countdown/tracker app built with SwiftUI, SwiftData, and moder
 
 For general project information, see [README.md](README.md).
 
+## Skills
+
+Spec-driven changes workflow — the `openspec*` skills in `.agents/skills/` (proposal → apply → verify → archive). Load the relevant one before any OpenSpec work; no other skills exist in this repo.
+
 ## Build/Test Commands
 
 ### Run Tests
 
-Use XcodeBuildMCP tools (preferred) or `make test` as fallback.
+Builds and tests — via **xcode MCP** (`xcrun mcpbridge`, already enabled in `opencode.json` and `.zcode/config.json`):
+
+- In every xcode MCP call pass `workspaceIdentifier` explicitly — the `workspace-…` ID from `XcodeListWorkspaces` (or from the error text). Without it the call fails when several projects are open, and a guessed ID may switch schemes in another project.
+- Point runs: `GetTestList` → `RunSomeTests` by 1–2 identifiers (`targetName` + `testIdentifier`). Full run: one `RunAllTests` at the end of the work.
+- An MCP call error is NOT a reason for fallback — fix the command and retry. Do not run tests with shell `xcodebuild`; there is no `make test` target. If the xcode MCP tools are missing from the session's tool list — report it to the user.
+- A long silence on the first run is a cold build, not a hang; do not interrupt.
 
 ### Build (Compilation Check)
 
-Use XcodeBuildMCP tools (preferred) or `make build` as fallback.
+Via xcode MCP `BuildProject` (with `workspaceIdentifier`). Do not build with shell `xcodebuild`; there is no `make build` target.
 
 ### Format Code
 
@@ -48,9 +57,7 @@ import SwiftUI
 
 ### Formatting (.swiftformat)
 
-- `--ifdef no-indent` - don't indent #if blocks
-- `--header strip` - remove file headers
-- `--trailingCommas never` - no trailing commas in multiline
+Formatting is owned by swiftformat — the config in `.swiftformat` is the source of truth; do not reformat by hand and do not enable formatting rules in `.swiftlint.yml`.
 
 ### Types
 

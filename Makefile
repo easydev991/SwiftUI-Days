@@ -1,4 +1,4 @@
-.PHONY: help setup setup_hook setup_snapshot setup_fastlane setup_ssh setup_markdownlint update update_fastlane update_swiftformat update_readme_versions test_readme_versions test_scripts format screenshots build test fastlane testflight upload_screenshots
+.PHONY: help setup setup_hook setup_snapshot setup_fastlane setup_ssh setup_markdownlint update update_fastlane update_swiftformat update_readme_versions test_readme_versions test_scripts format screenshots fastlane testflight upload_screenshots
 
 # Цвета и шрифт
 YELLOW=\033[1;33m
@@ -347,14 +347,6 @@ format:
 	else \
 		echo "$(YELLOW)markdownlint-cli не установлен. Для установки: npm install -g markdownlint-cli$(RESET)"; \
 	fi
-
-## build: Сборка проекта в терминале
-build:
-	xcodebuild -project SwiftUI-Days.xcodeproj -scheme SwiftUI-Days -sdk iphonesimulator -destination 'platform=iOS Simulator,name=iPhone 17' build
-
-## test: Запускает unit-тесты в терминале
-test:
-	xcodebuild -project SwiftUI-Days.xcodeproj -scheme SwiftUI-Days -sdk iphonesimulator -destination 'platform=iOS Simulator,name=iPhone 17' test -testPlan SwiftUI-DaysTests
 
 ## screenshots: Запустить fastlane snapshot для генерации скриншотов приложения
 screenshots:
