@@ -34,8 +34,8 @@ struct BackupFileDocument: FileDocument {
         }
 
         let importer = try BackupImporter(data: data)
-        items = importer.items
-        format = importer.format
+        self.items = importer.items
+        self.format = importer.format
     }
 
     func fileWrapper(configuration _: WriteConfiguration) throws -> FileWrapper {
@@ -105,22 +105,22 @@ extension BackupFileDocument {
 
         init(from decoder: Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
-            title = try container.decode(String.self, forKey: .title)
-            details = try container.decodeIfPresent(String.self, forKey: .details) ?? ""
-            timestamp = try container.decode(Double.self, forKey: .timestamp)
+            self.title = try container.decode(String.self, forKey: .title)
+            self.details = try container.decodeIfPresent(String.self, forKey: .details) ?? ""
+            self.timestamp = try container.decode(Double.self, forKey: .timestamp)
 
             if let colorData = try? container.decode(Data.self, forKey: .colorTag) {
-                colorTag = try? NSKeyedUnarchiver.unarchivedObject(
+                self.colorTag = try? NSKeyedUnarchiver.unarchivedObject(
                     ofClass: UIColor.self,
                     from: colorData
                 ).map(Color.init)
             } else if let hexString = try? container.decode(String.self, forKey: .colorTag) {
-                colorTag = Color(hex: hexString)
+                self.colorTag = Color(hex: hexString)
             } else {
-                colorTag = nil
+                self.colorTag = nil
             }
 
-            displayOption = try container.decodeIfPresent(DisplayOption.self, forKey: .displayOption) ?? .day
+            self.displayOption = try container.decodeIfPresent(DisplayOption.self, forKey: .displayOption) ?? .day
         }
 
         func encode(to encoder: Encoder) throws {
@@ -177,24 +177,24 @@ extension BackupFileDocument {
 
         init(from decoder: Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
-            title = try container.decode(String.self, forKey: .title)
-            details = try container.decodeIfPresent(String.self, forKey: .details)
+            self.title = try container.decode(String.self, forKey: .title)
+            self.details = try container.decodeIfPresent(String.self, forKey: .details)
 
             let rawTimestamp = try container.decode(Double.self, forKey: .timestamp)
-            timestamp = Date(timeIntervalSinceReferenceDate: rawTimestamp)
+            self.timestamp = Date(timeIntervalSinceReferenceDate: rawTimestamp)
 
             if let colorData = try? container.decode(Data.self, forKey: .colorTag) {
-                colorTag = try? NSKeyedUnarchiver.unarchivedObject(
+                self.colorTag = try? NSKeyedUnarchiver.unarchivedObject(
                     ofClass: UIColor.self,
                     from: colorData
                 ).map(Color.init)
             } else if let hexString = try? container.decode(String.self, forKey: .colorTag) {
-                colorTag = Color(hex: hexString)
+                self.colorTag = Color(hex: hexString)
             } else {
-                colorTag = nil
+                self.colorTag = nil
             }
 
-            displayOption = try container.decodeIfPresent(DisplayOption.self, forKey: .displayOption) ?? .day
+            self.displayOption = try container.decodeIfPresent(DisplayOption.self, forKey: .displayOption) ?? .day
         }
 
         func encode(to encoder: Encoder) throws {

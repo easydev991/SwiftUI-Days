@@ -22,7 +22,7 @@ final class Item {
         self.details = details
         self.timestamp = timestamp
         self.displayOption = displayOption
-        colorTagData = colorTag.flatMap { color in
+        self.colorTagData = colorTag.flatMap { color in
             try? NSKeyedArchiver.archivedData(
                 withRootObject: UIColor(color),
                 requiringSecureCoding: false

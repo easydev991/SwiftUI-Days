@@ -7,8 +7,8 @@ struct BackupImporter {
     init(data: Data) throws {
         if let wrapper = try? JSONDecoder().decode(BackupFileDocument.BackupWrapper.self, from: data) {
             let detectedFormat = wrapper.format ?? .ios
-            format = detectedFormat
-            items = wrapper.items.map { rawItem in
+            self.format = detectedFormat
+            self.items = wrapper.items.map { rawItem in
                 BackupFileDocument.BackupItem(
                     title: rawItem.title,
                     details: rawItem.details,
@@ -18,8 +18,8 @@ struct BackupImporter {
                 )
             }
         } else {
-            format = .ios
-            items = try JSONDecoder().decode([BackupFileDocument.BackupItem].self, from: data)
+            self.format = .ios
+            self.items = try JSONDecoder().decode([BackupFileDocument.BackupItem].self, from: data)
         }
     }
 }

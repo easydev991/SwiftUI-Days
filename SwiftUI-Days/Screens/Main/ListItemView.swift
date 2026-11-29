@@ -7,9 +7,9 @@ struct ListItemView: View {
         let daysCount: String
 
         init(item: Item, currentDate: Date) {
-            title = item.title
-            colorTag = item.colorTag
-            daysCount = item.makeDaysCount(to: currentDate)
+            self.title = item.title
+            self.colorTag = item.colorTag
+            self.daysCount = item.makeDaysCount(to: currentDate)
         }
     }
 

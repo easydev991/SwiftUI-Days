@@ -52,7 +52,7 @@ enum ItemSchemaV2: VersionedSchema {
             self.title = title
             self.details = details
             self.timestamp = timestamp
-            colorTagData = colorTag.flatMap { color in
+            self.colorTagData = colorTag.flatMap { color in
                 try? NSKeyedArchiver.archivedData(
                     withRootObject: UIColor(color),
                     requiringSecureCoding: false
@@ -91,7 +91,7 @@ enum ItemSchemaV3: VersionedSchema {
             self.details = details
             self.timestamp = timestamp
             self.displayOption = displayOption
-            colorTagData = colorTag.flatMap { color in
+            self.colorTagData = colorTag.flatMap { color in
                 try? NSKeyedArchiver.archivedData(
                     withRootObject: UIColor(color),
                     requiringSecureCoding: false

@@ -23,14 +23,14 @@ struct MainScreenFilterState {
     ) {
         let sortedItems = Self.sortedItems(items, order: sortOrder)
         let indexedItems = sortedItems.map { (item: $0, colorHex: $0.colorTag?.hexRGBA) }
-        availableColorTags = Self.makeAvailableColorTags(from: indexedItems)
+        self.availableColorTags = Self.makeAvailableColorTags(from: indexedItems)
         let normalizedSelectedColorHex = Self.normalizedSelectedColorHex(
             selectedColorFilterHex,
             availableColorTags: availableColorTags
         )
         self.selectedColorFilterHex = normalizedSelectedColorHex
         let searchFilteredItems = Self.filterBySearch(indexedItems, query: searchQuery)
-        visibleItems = Self.filterByColor(
+        self.visibleItems = Self.filterByColor(
             searchFilteredItems,
             selectedColorHex: normalizedSelectedColorHex
         )

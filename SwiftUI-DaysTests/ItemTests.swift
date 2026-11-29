@@ -9,7 +9,8 @@ struct ItemTests {
     private let now = Date.now
 
     /// Тестируем инициализацию объекта Item
-    @Test func itemInitialization() throws {
+    @Test
+    func itemInitialization() throws {
         let title = "Test Title"
         let details = "Test Details"
         let oneDayAgo = try #require(calendar.date(byAdding: .day, value: -1, to: now))
@@ -22,7 +23,8 @@ struct ItemTests {
     }
 
     /// Тестируем инициализацию объекта Item с цветовым тегом
-    @Test func itemInitializationWithColorTag() throws {
+    @Test
+    func itemInitializationWithColorTag() throws {
         let title = "Test Title"
         let details = "Test Details"
         let oneDayAgo = try #require(calendar.date(byAdding: .day, value: -1, to: now))
@@ -65,7 +67,8 @@ struct ItemTests {
     }
 
     /// Тестируем backupItem с цветовым тегом
-    @Test func backupItemWithColorTag() throws {
+    @Test
+    func backupItemWithColorTag() throws {
         let title = "Test Title"
         let details = "Test Details"
         let oneDayAgo = try #require(calendar.date(byAdding: .day, value: -1, to: now))
@@ -79,7 +82,8 @@ struct ItemTests {
     }
 
     /// Тестируем backupItem без цветового тега
-    @Test func backupItemWithoutColorTag() throws {
+    @Test
+    func backupItemWithoutColorTag() throws {
         let title = "Test Title"
         let details = "Test Details"
         let oneDayAgo = try #require(calendar.date(byAdding: .day, value: -1, to: now))
@@ -124,7 +128,8 @@ struct ItemTests {
     }
 
     /// Тестируем backupItem с nil displayOption
-    @Test func backupItemWithNilDisplayOption() throws {
+    @Test
+    func backupItemWithNilDisplayOption() throws {
         let title = "Test Title"
         let details = "Test Details"
         let oneDayAgo = try #require(calendar.date(byAdding: .day, value: -1, to: now))
@@ -138,7 +143,8 @@ struct ItemTests {
     }
 
     /// Тестируем `daysCount` для события, произошедшего 1 день назад
-    @Test func daysCountWithOneDayPassed() throws {
+    @Test
+    func daysCountWithOneDayPassed() throws {
         let oneDayAgo = try #require(calendar.date(byAdding: .day, value: -1, to: now))
         let oneDayOldItem = Item(
             title: "One Day Ago",
@@ -149,7 +155,8 @@ struct ItemTests {
     }
 
     /// Тестируем `daysCount` для события, произошедшего 5 дней назад
-    @Test func daysCountWithMultipleDaysPassed() throws {
+    @Test
+    func daysCountWithMultipleDaysPassed() throws {
         let fiveDaysAgo = try #require(calendar.date(byAdding: .day, value: -5, to: now))
         let fiveDaysOldItem = Item(
             title: "Five Days Ago",
@@ -179,10 +186,14 @@ struct ItemTests {
         let containsPossibleNumber = [1, 2].contains { number in
             result.contains("\(number)")
         }
-        #expect(containsPossibleNumber, "Результат должен содержать одно из возможных чисел, т.к. событие произошло либо вчера, либо позавчера")
+        #expect(
+            containsPossibleNumber,
+            "Результат должен содержать одно из возможных чисел, т.к. событие произошло либо вчера, либо позавчера"
+        )
     }
 
-    @Test func daysCountAcrossMidnight() throws {
+    @Test
+    func daysCountAcrossMidnight() throws {
         let todayStart = calendar.startOfDay(for: now)
         let justBeforeMidnight = try #require(calendar.date(byAdding: .minute, value: -1, to: todayStart))
         let justAfterMidnight = try #require(calendar.date(byAdding: .minute, value: 1, to: todayStart))
@@ -191,7 +202,8 @@ struct ItemTests {
         #expect(result == "1 день", "Должен быть '1 день' при переходе через полночь")
     }
 
-    @Test func daysCountFutureEvent() throws {
+    @Test
+    func daysCountFutureEvent() throws {
         let futureDate = try #require(calendar.date(byAdding: .day, value: 1, to: now))
         let item = Item(title: "Future Event", timestamp: futureDate)
         let result = item.makeDaysCount(to: now)

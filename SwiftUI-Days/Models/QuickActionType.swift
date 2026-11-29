@@ -9,7 +9,7 @@ enum QuickActionType: Equatable {
     case addItem
 
     /// Идентификатор типа shortcut-а для системного quick action
-    static let addItemIdentifier: String = "com.oleg991.SwiftUI-Days.addItem"
+    static let addItemIdentifier = "com.oleg991.SwiftUI-Days.addItem"
 
     /// Создаёт доменное действие по типу shortcut-а
     /// - Parameter shortcutType: строковый тип, пришедший из UIKit
