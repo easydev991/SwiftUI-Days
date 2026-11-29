@@ -16,9 +16,9 @@ extension ThemeIconScreen {
         init(analytics: AnalyticsService) {
             self.analytics = analytics
             if let currentIconName = UIApplication.shared.alternateIconName {
-                currentAppIcon = IconVariant(name: currentIconName)
+                self.currentAppIcon = IconVariant(name: currentIconName)
             } else {
-                currentAppIcon = .primary
+                self.currentAppIcon = .primary
             }
         }
 

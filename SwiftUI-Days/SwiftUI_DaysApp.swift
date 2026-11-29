@@ -13,16 +13,16 @@ struct SwiftUIDaysApp: App {
     init() {
         if ProcessInfo.processInfo.arguments.contains("UITest") {
             UIView.setAnimationsEnabled(false)
-            analyticsService = AnalyticsService(providers: [NoopAnalyticsProvider()])
-            sharedModelContainer = PreviewModelContainer.make(
+            self.analyticsService = AnalyticsService(providers: [NoopAnalyticsProvider()])
+            self.sharedModelContainer = PreviewModelContainer.make(
                 with: Item.makeDemoList(isEnglish: Locale.current.identifier == "en-US")
             )
         } else {
-            analyticsService = AnalyticsService(providers: [FirebaseAnalyticsProvider()])
+            self.analyticsService = AnalyticsService(providers: [FirebaseAnalyticsProvider()])
             let schema = Schema([Item.self])
             let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
             do {
-                sharedModelContainer = try ModelContainer(
+                self.sharedModelContainer = try ModelContainer(
                     for: schema,
                     migrationPlan: ItemMigrationPlan.self,
                     configurations: [modelConfiguration]
@@ -34,11 +34,11 @@ struct SwiftUIDaysApp: App {
     }
     #else
     init() {
-        analyticsService = AnalyticsService(providers: [FirebaseAnalyticsProvider()])
+        self.analyticsService = AnalyticsService(providers: [FirebaseAnalyticsProvider()])
         let schema = Schema([Item.self])
         let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
         do {
-            sharedModelContainer = try ModelContainer(
+            self.sharedModelContainer = try ModelContainer(
                 for: schema,
                 migrationPlan: ItemMigrationPlan.self,
                 configurations: [modelConfiguration]

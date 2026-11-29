@@ -1,7 +1,8 @@
 import Foundation
 import OSLog
 
-@Observable final class ReviewService {
+@Observable
+final class ReviewService {
     private let defaults: UserDefaults
     private let milestones = [1, 5, 15]
     private(set) var pendingReviewRequest = false

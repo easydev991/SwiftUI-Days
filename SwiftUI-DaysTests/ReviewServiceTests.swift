@@ -8,8 +8,8 @@ struct ReviewServiceTests {
     private let suiteName: String
 
     init() {
-        suiteName = "ReviewServiceTests-\(UUID().uuidString)"
-        defaults = UserDefaults(suiteName: suiteName)!
+        self.suiteName = "ReviewServiceTests-\(UUID().uuidString)"
+        self.defaults = UserDefaults(suiteName: suiteName)!
         defaults.removePersistentDomain(forName: suiteName)
     }
 

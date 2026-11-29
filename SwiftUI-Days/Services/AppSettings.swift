@@ -1,7 +1,8 @@
 import Foundation
 import Observation
 
-@Observable final class AppSettings {
+@Observable
+final class AppSettings {
     private let defaults: UserDefaults
     private let bundle: Bundle
 
