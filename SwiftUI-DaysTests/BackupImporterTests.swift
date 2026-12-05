@@ -180,7 +180,7 @@ struct BackupImporterTests {
     // MARK: - Error Handling Tests
 
     @Test("Invalid format value throws error")
-    func invalidFormatValue_throwsError() throws {
+    func invalidFormatValue_throwsError() {
         let json = Data("""
         {
             "format": "unknown",
@@ -194,7 +194,7 @@ struct BackupImporterTests {
     }
 
     @Test("Invalid JSON throws error")
-    func invalidJson_throwsError() throws {
+    func invalidJson_throwsError() {
         let json = Data("not a valid json".utf8)
 
         #expect(throws: (any Error).self) {

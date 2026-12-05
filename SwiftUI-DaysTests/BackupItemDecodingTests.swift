@@ -295,7 +295,7 @@ struct BackupItemDecodingTests {
     // MARK: - Error Handling Tests
 
     @Test("Invalid format value throws error")
-    func invalidFormatValue_throwsError() throws {
+    func invalidFormatValue_throwsError() {
         let json = Data("""
         {
             "format": "unknown",
