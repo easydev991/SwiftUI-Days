@@ -1,0 +1,14 @@
+{
+  "mcp": {
+    "servers": {
+      "xcode": {
+        "type": "stdio",
+        "command": "/usr/bin/xcrun",
+        "args": [
+          "mcpbridge"
+        ],
+        "timeoutMs": 600000
+      }
+    }
+  }
+}

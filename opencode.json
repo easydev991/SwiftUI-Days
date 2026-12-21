@@ -4,7 +4,8 @@
     "xcode": {
       "type": "local",
       "command": ["xcrun", "mcpbridge"],
-      "enabled": true
+      "enabled": true,
+      "timeout": 600000
     },
     "mobile-mcp": {
       "type": "local",
