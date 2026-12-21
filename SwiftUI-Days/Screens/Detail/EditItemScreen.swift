@@ -30,11 +30,11 @@ struct EditItemScreen: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
-            titleSection
-            detailsSection
-            colorPicker
-            datePicker
-            displayOptionPicker
+            titleSectionView
+            detailsSectionView
+            colorPickerView
+            datePickerView
+            displayOptionPickerView
             Spacer()
         }
         .padding()
@@ -59,61 +59,6 @@ struct EditItemScreen: View {
             }
         }
         .applyBlur(if: isBlurred)
-    }
-
-    private var titleSection: some View {
-        EditSectionView(
-            headerText: String(localized: .title),
-            placeholder: String(localized: .titleForTheItem),
-            text: $title
-        )
-        .focused($isFirstFieldFocused)
-        .onAppear { isFirstFieldFocused = true }
-    }
-
-    private var detailsSection: some View {
-        EditSectionView(
-            headerText: String(localized: .details),
-            placeholder: String(localized: .detailsForTheItem),
-            text: $details
-        )
-    }
-
-    private var colorPicker: some View {
-        VStack(spacing: 20) {
-            Toggle(
-                isOn: .init(
-                    get: { colorTag != nil },
-                    set: { isOn in
-                        withAnimation {
-                            colorTag = isOn ? .yellow : nil
-                        }
-                    }
-                ),
-                label: {
-                    SectionTitleView(String(localized: .addColorTag))
-                }
-            )
-            if let colorTag {
-                ColorPicker(
-                    .colorTag,
-                    selection: .init(
-                        get: { colorTag },
-                        set: { self.colorTag = $0 }
-                    )
-                )
-                .transition(.move(edge: .top).combined(with: .opacity))
-                .padding(.bottom, 4)
-            }
-        }
-    }
-
-    private var datePicker: some View {
-        ItemDatePicker(date: $timestamp)
-    }
-
-    private var displayOptionPicker: some View {
-        ItemDisplayOptionPicker(displayOption: $displayOption)
     }
 
     private var navigationTitle: String {
@@ -162,6 +107,63 @@ struct EditItemScreen: View {
         oldItem.colorTag = colorTag
         oldItem.displayOption = displayOption
         analytics.log(.userAction(action: .itemSaved))
+    }
+}
+
+private extension EditItemScreen {
+    var titleSectionView: some View {
+        EditSectionView(
+            headerText: String(localized: .title),
+            placeholder: String(localized: .titleForTheItem),
+            text: $title
+        )
+        .focused($isFirstFieldFocused)
+        .onAppear { isFirstFieldFocused = true }
+    }
+
+    var detailsSectionView: some View {
+        EditSectionView(
+            headerText: String(localized: .details),
+            placeholder: String(localized: .detailsForTheItem),
+            text: $details
+        )
+    }
+
+    var colorPickerView: some View {
+        VStack(spacing: 20) {
+            Toggle(
+                isOn: .init(
+                    get: { colorTag != nil },
+                    set: { isOn in
+                        withAnimation {
+                            colorTag = isOn ? .yellow : nil
+                        }
+                    }
+                ),
+                label: {
+                    SectionTitleView(String(localized: .addColorTag))
+                }
+            )
+            if let colorTag {
+                ColorPicker(
+                    .colorTag,
+                    selection: .init(
+                        get: { colorTag },
+                        set: { self.colorTag = $0 }
+                    )
+                )
+                .transition(.move(edge: .top).combined(with: .opacity))
+                .padding(.bottom, 4)
+            }
+        }
+    }
+
+    var datePickerView: some View {
+        ItemDatePicker(date: $timestamp)
+    }
+
+    var displayOptionPickerView: some View {
+        ItemDisplayOptionPicker(displayOption: $displayOption)
     }
 }
 

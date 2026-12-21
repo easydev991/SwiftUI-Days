@@ -11,8 +11,8 @@ struct RootScreen: View {
     var body: some View {
         TabView(selection: $tab) {
             ForEach(Tab.allCases, id: \.self) { tab in
-                tab.screen
-                    .tabItem { tab.tabItemLabel }
+                tab.screenView
+                    .tabItem { tab.tabItemLabelView }
                     .tag(tab)
             }
         }
@@ -36,8 +36,8 @@ struct RootScreen: View {
     }
 }
 
-extension RootScreen {
-    private enum Tab: CaseIterable {
+private extension RootScreen {
+    enum Tab: CaseIterable {
         case list
         case more
 
@@ -57,21 +57,23 @@ extension RootScreen {
             case .more: "moreTabButton"
             }
         }
+    }
+}
 
-        var tabItemLabel: some View {
-            Label(
-                localizedTitle,
-                systemImage: systemImageName
-            )
-            .accessibilityIdentifier(accessibilityId)
-        }
+private extension RootScreen.Tab {
+    var tabItemLabelView: some View {
+        Label(
+            localizedTitle,
+            systemImage: systemImageName
+        )
+        .accessibilityIdentifier(accessibilityId)
+    }
 
-        @MainActor @ViewBuilder
-        var screen: some View {
-            switch self {
-            case .list: MainScreen()
-            case .more: MoreScreen()
-            }
+    @MainActor @ViewBuilder
+    var screenView: some View {
+        switch self {
+        case .list: MainScreen()
+        case .more: MoreScreen()
         }
     }
 }

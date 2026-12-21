@@ -25,7 +25,18 @@ Builds and tests — via **xcode MCP** (`xcrun mcpbridge`, already enabled in `o
 
 ### Build (Compilation Check)
 
-Via xcode MCP `BuildProject` (with `workspaceIdentifier`). Do not build with shell `xcodebuild`; there is no `make build` target.
+Via xcode MCP `BuildProject` (with `workspaceIdentifier`). Do not build with shell `xcodebuild` directly — shell-xcodebuild is allowed only inside the `make check-ios` target (see below); there is no `make build` target.
+
+### Full Checks (make)
+
+```bash
+make check-standards   # swiftformat --lint . + swiftlint --strict + my-tools standards + markdownlint (no build)
+make check-ios         # builds scheme SwiftUI-Days with shell-xcodebuild + var→let check on the build log (my-tools)
+make check             # check-standards + check-ios + script tests
+```
+
+- `make check-ios` is the only place where shell `xcodebuild` is allowed; everything else (builds, tests) goes through xcode MCP.
+- `check-standards` and `check-ios` require the my-tools commands (`check-swift-standards-for-petprojects`, `check-var-let-for-petprojects`); without them the target fails with a hint to install my-tools (`install.sh`).
 
 ### Format Code
 
@@ -35,9 +46,15 @@ make format
 
 Runs swiftformat and markdownlint. Always run before committing.
 
-### Lint (swiftlint)
+### Lint (git hooks)
 
-The pre-commit git hook lints staged `*.swift` with `swiftlint lint --strict --force-exclude` — violations fail the commit. Fix them (`swiftlint --fix <files>` or manually) and commit again; do not bypass the hook. Formatting rules are disabled in `.swiftlint.yml` on purpose (swiftformat owns formatting).
+The pre-commit git hook checks staged files:
+
+- `*.swift`: `swiftlint lint --strict --force-exclude` and `swiftformat --lint` — missing swiftlint/swiftformat/markdownlint is an error, not a skip (run `make setup`).
+- `*.swift`: `check-swift-standards-for-petprojects --files` (my-tools) — one primary type per file, view fragment naming, placement. Guarded: without my-tools installed it prints a warning and does not block the commit.
+- `*.md`: `markdownlint`.
+
+Violations fail the commit. Fix them (`swiftlint --fix <files>`, `make format`, or manually) and commit again; do not bypass the hook. Formatting rules are disabled in `.swiftlint.yml` on purpose (swiftformat owns formatting).
 
 ## Code Style
 
@@ -59,6 +76,10 @@ import SwiftUI
 
 Formatting is owned by swiftformat — the config in `.swiftformat` is the source of truth; do not reformat by hand and do not enable formatting rules in `.swiftlint.yml`.
 
+### Rule Sources (my-tools)
+
+`.swiftlint.yml` and `.swiftformat` are generated copies of the my-tools canon — do not edit them by hand. Rule changes go to the my-tools configs and arrive here via `sync-swiftlint-for-petprojects` / `sync-swiftformat-for-petprojects`.
+
 ### Types
 
 - Use `@Observable` for shared state services
@@ -66,6 +87,7 @@ Formatting is owned by swiftformat — the config in `.swiftformat` is the sourc
 - Use `@State`/`@Binding` for local view state
 - Prefer `final class` for reference types
 - Use `enum` for configuration options (e.g., `DisplayOption`)
+- Prefer `let`; use `var` only where mutation is required (`make check-ios` catches var→let via compiler warnings)
 
 ### Naming Conventions
 
@@ -75,6 +97,14 @@ Formatting is owned by swiftformat — the config in `.swiftformat` is the sourc
 - Services: Plain nouns (e.g., `AppSettings`, `FeedbackSender`)
 - Models: Plain nouns (e.g., `Item`, `DisplayOption`)
 - Environment keys: `@Entry` in `EnvironmentValues+.swift`
+- One primary type per file; extensions of the same type may live in the same file
+
+### View Fragments
+
+- Extracted `some View` fragments follow the canonical naming scheme:
+  - no parameters: `var xxxView: some View`
+  - with parameters: `func makeXxxView(...) -> some View`
+- Fragments live in `private extension <PrimaryType>` in the same file — never inside the struct body.
 
 ### State Management
 
@@ -133,7 +163,7 @@ struct MyTests {
 
 ```
 SwiftUI-Days/
-├── SwiftUI_DaysApp.swift      # App entry point, DI
+├── SwiftUIDaysApp.swift       # App entry point, DI
 ├── EnvironmentKeys/           # Custom Environment keys
 ├── Extensions/                # Extensions and utilities
 ├── Models/                    # Domain models, types
@@ -149,7 +179,7 @@ SwiftUI-Days/
 
 ## Key Files to Reference
 
-- Entry point + DI: `SwiftUI_DaysApp.swift`
+- Entry point + DI: `SwiftUIDaysApp.swift`
 - Main model: `Models/Item.swift`
 - Settings service: `Services/AppSettings.swift`
 - Sample tests: `SwiftUI-DaysTests/ItemTests.swift`

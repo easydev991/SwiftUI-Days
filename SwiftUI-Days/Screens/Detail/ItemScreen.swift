@@ -31,14 +31,16 @@ struct ItemScreen: View {
         .scrollBounceBehavior(.basedOnSize)
         .trackScreen(.item)
     }
+}
 
-    private var regularView: some View {
+private extension ItemScreen {
+    var regularView: some View {
         VStack(alignment: .leading, spacing: 20) {
-            titleSection
-            detailsSection
-            colorTagSection
-            datePicker
-            displayOptionPicker
+            titleSectionView
+            detailsSectionView
+            colorTagSectionView
+            datePickerView
+            displayOptionPickerView
             Spacer()
         }
         .padding()
@@ -54,7 +56,7 @@ struct ItemScreen: View {
         }
     }
 
-    private var titleSection: some View {
+    var titleSectionView: some View {
         ReadSectionView(
             headerText: String(localized: .title),
             bodyText: item.title
@@ -65,7 +67,7 @@ struct ItemScreen: View {
     }
 
     @ViewBuilder
-    private var detailsSection: some View {
+    var detailsSectionView: some View {
         if !item.details.isEmpty {
             ReadSectionView(
                 headerText: String(localized: .details),
@@ -78,7 +80,7 @@ struct ItemScreen: View {
     }
 
     @ViewBuilder
-    private var colorTagSection: some View {
+    var colorTagSectionView: some View {
         if let colorTag = item.colorTag {
             ColorPicker(
                 .colorTag,
@@ -90,12 +92,12 @@ struct ItemScreen: View {
         }
     }
 
-    private var datePicker: some View {
+    var datePickerView: some View {
         ItemDatePicker(date: .constant(item.timestamp))
             .disabled(true)
     }
 
-    private var displayOptionPicker: some View {
+    var displayOptionPickerView: some View {
         let value = item.displayOption ?? .day
         return ItemDisplayOptionPicker(displayOption: .constant(value))
             .accessibilityElement()

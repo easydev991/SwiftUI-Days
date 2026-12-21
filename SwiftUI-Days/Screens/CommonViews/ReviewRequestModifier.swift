@@ -2,7 +2,7 @@ import OSLog
 import StoreKit
 import SwiftUI
 
-private struct ReviewRequestModifier: ViewModifier {
+struct ReviewRequestModifier: ViewModifier {
     @Environment(ReviewService.self) private var reviewService
     @Environment(\.requestReview) private var requestReview
     private let logger = Logger(subsystem: "SwiftUI-Days", category: "ReviewRequestModifier")
@@ -32,11 +32,5 @@ private struct ReviewRequestModifier: ViewModifier {
                     reviewService.markReviewRequested()
                 }
         }
-    }
-}
-
-extension View {
-    func reviewRequestHandling() -> some View {
-        modifier(ReviewRequestModifier())
     }
 }

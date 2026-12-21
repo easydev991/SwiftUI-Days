@@ -39,7 +39,7 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				SnapshotHelper.swift,
-				SwiftUI_DaysUITests.swift,
+				SwiftUIDaysUITests.swift,
 			);
 			target = 6717F8CD2BBEA5F700A32083 /* SwiftUI-DaysUITests */;
 		};

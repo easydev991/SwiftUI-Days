@@ -23,28 +23,30 @@ struct ListItemView: View {
             makeContentView(maxWidth: false)
         }
     }
+}
 
+private extension ListItemView {
     @ViewBuilder
-    private var colorTagView: some View {
+    var colorTagView: some View {
         if let colorTag = content.colorTag {
             colorTag.frame(width: 16, height: 16)
                 .clipShape(.circle)
         }
     }
 
-    private var titleView: some View {
+    var titleView: some View {
         Text(content.title)
             .lineLimit(2)
             .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    private var daysCountView: some View {
+    var daysCountView: some View {
         Text(content.daysCount)
             .multilineTextAlignment(.trailing)
             .contentTransition(.numericText())
     }
 
-    private func makeContentView(maxWidth: Bool) -> some View {
+    func makeContentView(maxWidth: Bool) -> some View {
         HStack(spacing: 12) {
             colorTagView
             titleView

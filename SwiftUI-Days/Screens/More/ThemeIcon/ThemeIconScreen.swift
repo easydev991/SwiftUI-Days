@@ -11,8 +11,8 @@ struct ThemeIconScreen: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
-                themePicker
-                iconsGrid
+                themePickerView
+                iconsGridView
                     .animation(.default, value: iconViewModel.currentAppIcon)
             }
             .padding()
@@ -22,8 +22,67 @@ struct ThemeIconScreen: View {
         .navigationBarTitleDisplayMode(.inline)
         .trackScreen(.themeIcon)
     }
+}
 
-    private var themePicker: some View {
+extension ThemeIconScreen {
+    enum IconVariant: String, CaseIterable {
+        case primary = "AppIcon1"
+        case one = "AppIcon2"
+        case two = "AppIcon3"
+        case three = "AppIcon4"
+        case four = "AppIcon5"
+        case five = "AppIcon6"
+        case six = "AppIcon7"
+
+        /// Название альтернативной иконки, для дефолтной иконки всегда `nil`
+        var alternateName: String? {
+            switch self {
+            case .primary: nil
+            default: rawValue
+            }
+        }
+
+        /// Уменьшенная картинка (обычный ассет) для отображения в списке
+        var listImage: Image {
+            Image("\(rawValue)Small")
+        }
+
+        @MainActor
+        var isSelected: Bool {
+            alternateName == UIApplication.shared.alternateIconName
+        }
+
+        @MainActor
+        var accessibilityLabel: String {
+            let isSelectedText = isSelected ? String(localized: .selected) : String(localized: .notSelected)
+            switch self {
+            case .primary:
+                return String(localized: .primaryIcon) + ", " + isSelectedText
+            default:
+                return String(localized: .variant(variantNumber)) + ", " + isSelectedText
+            }
+        }
+
+        init(name: String?) {
+            self = IconVariant(rawValue: name ?? "") ?? .primary
+        }
+
+        private var variantNumber: Int {
+            switch self {
+            case .primary: 1
+            case .one: 2
+            case .two: 3
+            case .three: 4
+            case .four: 5
+            case .five: 6
+            case .six: 7
+            }
+        }
+    }
+}
+
+private extension ThemeIconScreen {
+    var themePickerView: some View {
         HStack(spacing: 12) {
             SectionTitleView(String(localized: .appTheme))
                 .accessibilityHidden(true)
@@ -43,7 +102,7 @@ struct ThemeIconScreen: View {
         }
     }
 
-    private var iconsGrid: some View {
+    var iconsGridView: some View {
         VStack(spacing: 16) {
             SectionTitleView(String(localized: .appIcon))
             LazyVGrid(
@@ -63,7 +122,7 @@ struct ThemeIconScreen: View {
         }
     }
 
-    private func makeView(for icon: ThemeIconScreen.IconVariant) -> some View {
+    func makeView(for icon: ThemeIconScreen.IconVariant) -> some View {
         icon
             .listImage
             .resizable()

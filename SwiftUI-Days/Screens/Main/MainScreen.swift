@@ -72,7 +72,7 @@ private extension MainScreen {
         }
     }
 
-    var sortButton: some View {
+    var sortButtonView: some View {
         Menu {
             Picker(.sortOrder, selection: $sortOrder) {
                 ForEach([SortOrder.forward, .reverse], id: \.self) { order in
@@ -89,7 +89,7 @@ private extension MainScreen {
         .accessibilityIdentifier("sortNavButton")
     }
 
-    var addItemButton: some View {
+    var addItemButtonView: some View {
         Button {
             analytics.log(.userAction(action: .create))
             sheetItem = .addItem
@@ -99,7 +99,7 @@ private extension MainScreen {
         .accessibilityIdentifier("addItemButton")
     }
 
-    var filterButton: some View {
+    var filterButtonView: some View {
         Button {
             analytics.log(.userAction(action: .openFilter))
             sheetItem = .colorFilter(
@@ -143,14 +143,14 @@ private extension MainScreen {
         .toolbar {
             ToolbarItemGroup(placement: .topBarLeading) {
                 if items.count > 1 {
-                    sortButton
+                    sortButtonView
                 }
                 if filterState.isFilterButtonVisible {
-                    filterButton
+                    filterButtonView
                 }
             }
             ToolbarItem(placement: .topBarTrailing) {
-                addItemButton
+                addItemButtonView
             }
         }
     }
@@ -160,7 +160,7 @@ private extension MainScreen {
             label: { Label(.whatShouldWeRemember, systemImage: "tray.fill") },
             description: { Text(.createYourFirstItem) },
             actions: {
-                addItemButton
+                addItemButtonView
                     .daysButtonStyle()
             }
         )

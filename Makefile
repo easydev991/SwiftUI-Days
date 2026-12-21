@@ -1,4 +1,4 @@
-.PHONY: help setup setup_hook setup_snapshot setup_fastlane setup_ssh setup_markdownlint update update_fastlane update_swiftformat update_readme_versions test_readme_versions test_scripts format screenshots fastlane testflight upload_screenshots
+.PHONY: help setup setup_hook setup_snapshot setup_fastlane setup_ssh setup_markdownlint update update_fastlane update_swiftformat update_readme_versions test_readme_versions test_scripts check check-standards check-ios format screenshots fastlane testflight upload_screenshots
 
 # Цвета и шрифт
 YELLOW=\033[1;33m
@@ -301,6 +301,56 @@ test_readme_versions:
 ## test_scripts: Запустить все тесты python-скриптов (быстро, <1 c)
 test_scripts:
 	@$(MAKE) test_readme_versions
+
+## check: Полные проверки: check-standards (линтеры + стандарты my-tools) + check-ios (сборка + var→let) + тесты скриптов
+check: check-standards check-ios test_scripts
+	@printf "$(GREEN)Все проверки пройдены$(RESET)\n"
+
+## check-standards: Проверки без сборки: swiftformat --lint, swiftlint --strict, стандарты my-tools (check-swift-standards-for-petprojects), markdownlint
+check-standards:
+	@if ! command -v swiftformat >/dev/null 2>&1 || ! command -v swiftlint >/dev/null 2>&1 || ! command -v markdownlint >/dev/null 2>&1; then \
+		printf "$(RED)Отсутствуют инструменты (swiftformat/swiftlint/markdownlint). Запусти make setup$(RESET)\n"; \
+		exit 1; \
+	fi
+	@if ! command -v check-swift-standards-for-petprojects >/dev/null 2>&1; then \
+		printf "$(RED)check-swift-standards-for-petprojects не найден. Установи my-tools (install.sh)$(RESET)\n"; \
+		exit 1; \
+	fi
+	@printf "$(YELLOW)swiftformat --lint...$(RESET)\n"
+	@swiftformat --lint .
+	@printf "$(YELLOW)swiftlint lint --strict...$(RESET)\n"
+	@swiftlint lint --strict --quiet
+	@printf "$(YELLOW)Стандарты my-tools (check-swift-standards-for-petprojects)...$(RESET)\n"
+	@check-swift-standards-for-petprojects --repo .
+	@printf "$(YELLOW)markdownlint...$(RESET)\n"
+	@markdownlint --dot "**/*.md"
+	@printf "$(GREEN)Проверки стандартов пройдены$(RESET)\n"
+
+## check-ios: Сборка схемы SwiftUI-Days (shell-xcodebuild, лог во временный каталог вне репо) + var→let по логу (my-tools)
+# Лейн build_and_upload собирает через gym без явного destination (дефолт —
+# generic iOS device с подписью); локальная проверка собирается на iOS Simulator —
+# те же предупреждения компилятора, подпись не нужна.
+check-ios:
+	@if ! command -v check-var-let-for-petprojects >/dev/null 2>&1; then \
+		printf "$(RED)check-var-let-for-petprojects не найден. Установи my-tools (install.sh)$(RESET)\n"; \
+		exit 1; \
+	fi
+	@printf "$(YELLOW)Сборка SwiftUI-Days (xcodebuild, iOS Simulator) — первый прогон может занять несколько минут...$(RESET)\n"
+	log_dir=$$(mktemp -d); log=$$log_dir/check-ios-build.log; \
+	if ! xcodebuild -project SwiftUI-Days.xcodeproj -scheme SwiftUI-Days -destination 'generic/platform=iOS Simulator' build >"$$log" 2>&1; then \
+		printf "$(RED)Сборка не удалась. Последние строки лога:$(RESET)\n"; \
+		tail -n 40 "$$log"; \
+		rm -f "$$log"; rmdir "$$log_dir"; \
+		exit 1; \
+	fi; \
+	printf "$(GREEN)Сборка в порядке$(RESET)\n"; \
+	printf "$(YELLOW)var→let по логу сборки (check-var-let-for-petprojects)...$(RESET)\n"; \
+	if ! check-var-let-for-petprojects "$$log"; then \
+		rm -f "$$log"; rmdir "$$log_dir"; \
+		exit 1; \
+	fi; \
+	rm -f "$$log"; rmdir "$$log_dir"; \
+	printf "$(GREEN)check-ios пройден$(RESET)\n"
 
 # bundle outdated выходит с кодом 1 и при наличии обновлений, и при ошибке, а старый
 # bundler пишет текст ошибки в stdout — обновление подтверждает только строка

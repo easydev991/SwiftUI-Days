@@ -27,14 +27,14 @@ struct ColorTagFilterSheet: View {
             VStack(spacing: 0) {
                 ScrollView {
                     LazyVGrid(columns: colorGridColumns, spacing: 16) {
-                        ForEach(availableColors, id: \.self, content: colorButton)
+                        ForEach(availableColors, id: \.self, content: makeColorButtonView)
                     }
                     .padding()
                 }
                 .scrollBounceBehavior(.basedOnSize)
                 HStack(spacing: 20) {
-                    resetButton
-                    applyButton
+                    resetButtonView
+                    applyButtonView
                 }
                 .controlSize(.large)
                 .padding()
@@ -71,8 +71,10 @@ struct ColorTagFilterSheet: View {
             draftSelectedColorHex: draftSelectedColorHex
         )
     }
+}
 
-    private var resetButton: some View {
+private extension ColorTagFilterSheet {
+    var resetButtonView: some View {
         Button(.reset) {
             analytics.log(.userAction(action: .resetFilter))
             switch currentState.resetResult() {
@@ -88,7 +90,7 @@ struct ColorTagFilterSheet: View {
         .accessibilityIdentifier("resetColorFilterButton")
     }
 
-    private var applyButton: some View {
+    var applyButtonView: some View {
         Button(.apply) {
             analytics.log(.userAction(action: .applyFilter))
             onApply(draftSelectedColorHex)
@@ -100,7 +102,7 @@ struct ColorTagFilterSheet: View {
         .accessibilityIdentifier("applyColorFilterButton")
     }
 
-    private func colorButton(colorHex: String) -> some View {
+    func makeColorButtonView(colorHex: String) -> some View {
         let isSelected = draftSelectedColorHex == colorHex
         return Button {
             draftSelectedColorHex = currentState.toggledColorHex(colorHex)

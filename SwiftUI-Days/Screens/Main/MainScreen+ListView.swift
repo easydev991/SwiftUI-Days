@@ -41,18 +41,20 @@ extension MainScreen {
             }
             .listStyle(.plain)
             .animation(.default, value: items.count)
-            .overlay { emptySearchViewIfNeeded }
+            .overlay { emptySearchIfNeededView }
         }
+    }
+}
 
-        private var emptySearchViewIfNeeded: some View {
-            ZStack {
-                if items.isEmpty, !searchText.isEmpty {
-                    ContentUnavailableView.search
-                        .transition(.scale.combined(with: .opacity))
-                }
+private extension MainScreen.ListView {
+    var emptySearchIfNeededView: some View {
+        ZStack {
+            if items.isEmpty, !searchText.isEmpty {
+                ContentUnavailableView.search
+                    .transition(.scale.combined(with: .opacity))
             }
-            .animation(.bouncy, value: items.isEmpty)
         }
+        .animation(.bouncy, value: items.isEmpty)
     }
 }
 

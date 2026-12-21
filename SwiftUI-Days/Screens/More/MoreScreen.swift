@@ -17,14 +17,14 @@ struct MoreScreen: View {
                     Spacer().containerRelativeFrame([.vertical])
                     VStack(spacing: 16) {
                         if isRunningOnMac {
-                            verticalLayout
+                            verticalLayoutView
                         } else {
                             ViewThatFits(in: .horizontal) {
-                                horizontalLayout
-                                verticalLayout
+                                horizontalLayoutView
+                                verticalLayoutView
                             }
                         }
-                        appVersionText
+                        appVersionTextView
                     }
                 }
             }
@@ -33,41 +33,43 @@ struct MoreScreen: View {
         }
         .trackScreen(.more)
     }
+}
 
-    private var horizontalLayout: some View {
+private extension MoreScreen {
+    var horizontalLayoutView: some View {
         VStack(spacing: 16) {
             HStack(spacing: 24) {
                 VStack(alignment: .trailing, spacing: 16) {
-                    appThemeIconButton
-                    privacyButton
-                    appDataButton
+                    appThemeIconButtonView
+                    privacyButtonView
+                    appDataButtonView
                 }
                 VStack(alignment: .leading, spacing: 16) {
-                    feedbackButton
-                    rateAppButton
-                    shareAppButton
+                    feedbackButtonView
+                    rateAppButtonView
+                    shareAppButtonView
                 }
             }
-            githubButton
+            githubButtonView
         }
         .daysButtonStyle()
     }
 
-    private var verticalLayout: some View {
+    var verticalLayoutView: some View {
         VStack(spacing: 16) {
-            appThemeIconButton
-            privacyButton
-            appDataButton
-            feedbackButton
-            rateAppButton
-            shareAppButton
-            githubButton
+            appThemeIconButtonView
+            privacyButtonView
+            appDataButtonView
+            feedbackButtonView
+            rateAppButtonView
+            shareAppButtonView
+            githubButtonView
         }
         .daysButtonStyle()
     }
 
     @ViewBuilder
-    private var appThemeIconButton: some View {
+    var appThemeIconButtonView: some View {
         if !isRunningOnMac {
             NavigationLink(.appThemeAndIcon) {
                 ThemeIconScreen(analytics: analytics)
@@ -76,7 +78,7 @@ struct MoreScreen: View {
         }
     }
 
-    private var appDataButton: some View {
+    var appDataButtonView: some View {
         NavigationLink(.appData) {
             AppDataScreen()
         }
@@ -84,7 +86,7 @@ struct MoreScreen: View {
     }
 
     @ViewBuilder
-    private var privacyButton: some View {
+    var privacyButtonView: some View {
         if !isRunningOnMac {
             NavigationLink(.privacy) {
                 PrivacyScreen()
@@ -92,13 +94,13 @@ struct MoreScreen: View {
         }
     }
 
-    private var feedbackButton: some View {
+    var feedbackButtonView: some View {
         Button(.sendFeedback, action: FeedbackSender.sendFeedback)
             .accessibilityIdentifier("sendFeedbackButton")
     }
 
     @ViewBuilder
-    private var rateAppButton: some View {
+    var rateAppButtonView: some View {
         if let appReviewLink = URL(string: "https://apps.apple.com/app/\(appId)?action=write-review") {
             Link(.rateTheApp, destination: appReviewLink)
                 .accessibilityIdentifier("rateAppButton")
@@ -106,7 +108,7 @@ struct MoreScreen: View {
     }
 
     @ViewBuilder
-    private var shareAppButton: some View {
+    var shareAppButtonView: some View {
         let languageCode = locale.identifier.split(separator: "_").first == "ru" ? "ru" : "us"
         if let appStoreLink = URL(string: "https://apps.apple.com/\(languageCode)/app/\(appId)") {
             ShareLink(item: appStoreLink) {
@@ -117,14 +119,14 @@ struct MoreScreen: View {
     }
 
     @ViewBuilder
-    private var githubButton: some View {
+    var githubButtonView: some View {
         if let githubLink = URL(string: "https://github.com/easydev991/SwiftUI-Days") {
             Link(.gitHubPage, destination: githubLink)
                 .accessibilityIdentifier("githubButton")
         }
     }
 
-    private var appVersionText: some View {
+    var appVersionTextView: some View {
         Text(.appVersion(appSettings.appVersion))
             .foregroundStyle(.secondary)
             .multilineTextAlignment(.center)

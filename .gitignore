@@ -12,4 +12,7 @@ buildServer.json
 SwiftUI-Days/GoogleService-Info.plist
 .xcodebuildmcp/config.yaml
 
+# Локальные планы агентов
+.agents/plans/
+
 __pycache__/

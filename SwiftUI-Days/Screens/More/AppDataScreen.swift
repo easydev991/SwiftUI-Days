@@ -15,11 +15,11 @@ struct AppDataScreen: View {
         VStack(spacing: 16) {
             Group {
                 if !items.isEmpty {
-                    backupDataButton
+                    backupDataButtonView
                 }
-                restoreDataButton
+                restoreDataButtonView
                 if !items.isEmpty {
-                    removeAllDataButton
+                    removeAllDataButtonView
                 }
             }
             .daysButtonStyle()
@@ -39,8 +39,10 @@ struct AppDataScreen: View {
         .navigationTitle(.appData)
         .trackScreen(.appData)
     }
+}
 
-    private var backupDataButton: some View {
+private extension AppDataScreen {
+    var backupDataButtonView: some View {
         Button(.createABackup) {
             isCreatingBackup.toggle()
         }
@@ -66,7 +68,7 @@ struct AppDataScreen: View {
         }
     }
 
-    private var restoreDataButton: some View {
+    var restoreDataButtonView: some View {
         Button(.restoreFromBackup) {
             isRestoringFromBackup.toggle()
         }
@@ -119,7 +121,7 @@ struct AppDataScreen: View {
         }
     }
 
-    private var removeAllDataButton: some View {
+    var removeAllDataButtonView: some View {
         Button(.deleteAllData, role: .destructive) {
             showDeleteDataConfirmation.toggle()
         }
