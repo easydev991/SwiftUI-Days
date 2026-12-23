@@ -31,12 +31,12 @@ Via xcode MCP `BuildProject` (with `workspaceIdentifier`). Do not build with she
 
 ```bash
 make check-standards   # swiftformat --lint . + swiftlint --strict + my-tools standards + markdownlint (no build)
-make check-ios         # builds scheme SwiftUI-Days with shell-xcodebuild + var→let check on the build log (my-tools)
+make check-ios         # clean Release build of scheme SwiftUI-Days with shell-xcodebuild + var→let and compiler-warnings checks on the build log (my-tools)
 make check             # check-standards + check-ios + script tests
 ```
 
 - `make check-ios` is the only place where shell `xcodebuild` is allowed; everything else (builds, tests) goes through xcode MCP.
-- `check-standards` and `check-ios` require the my-tools commands (`check-swift-standards-for-petprojects`, `check-var-let-for-petprojects`); without them the target fails with a hint to install my-tools (`install.sh`).
+- `check-standards` and `check-ios` require the my-tools commands (`check-swift-standards-for-petprojects`, `check-var-let-for-petprojects`, `check-compiler-warnings-for-petprojects`); without them the target fails with a hint to install my-tools (`install.sh`).
 
 ### Format Code
 
