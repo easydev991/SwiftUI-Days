@@ -96,7 +96,6 @@ private extension ColorTagFilterSheet {
             onApply(draftSelectedColorHex)
             dismiss()
         }
-        .buttonStyle(.borderedProminent)
         .daysButtonStyle()
         .disabled(!isApplyEnabled)
         .accessibilityIdentifier("applyColorFilterButton")
